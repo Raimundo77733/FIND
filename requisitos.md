@@ -87,19 +87,20 @@ Os perfis abaixo são atores externos, não entidades do banco.
 
 ## Modelo conceitual proposto
 
-| Entidade | Atributos principais | Tipo |
-|---|---|---|
-| Campus | id, nome, endereço, CEP, área do terreno (ha), área construída (m²) | Forte |
-| Bloco | id, letra | Forte |
-| Andar | nome (chave parcial) | Fraca, depende de Bloco |
-| Local | id, nome, código antigo, código novo, status, acessível, fonte | Supertipo |
-| Espaço Acadêmico | área, capacidade | Subtipo (salas, laboratórios, auditórios) |
-| Local de Apoio | descrição, capacidade | Subtipo (portaria, recepção, passarela, biblioteca, refeitório, cantina etc.) |
-| Estacionamento | vagas de carros, motos, bicicletas, pessoas com deficiência e idosos | Subtipo |
-| Tipo de Local | id, nome | Forte |
-| Unidade | id, sigla, nome | Forte |
-| Curso | id, nome | Forte |
-| Setor | id, sigla, nome | Forte |
+| Entidade | Chave primária | Atributos | Relacionamentos |
+|---|---|---|---|
+| Campus | id | nome, endereço | — |
+| Bloco | id | letra | pertence a um Campus (N:1) |
+| Andar | (bloco_id, numero_andar) | numero_andar | identificada pelo Bloco (fraca) |
+| Tipo de Local | id | nome | classifica os Locais (1:N) |
+| Local | id | nome, código, status, nivel_acessibilidade | tem um Tipo de Local; pode estar em um Andar |
+| Espaço Acadêmico | local_id | descrição | subtipo de Local |
+| Local de Apoio | local_id | descrição | subtipo de Local |
+| Estacionamento | local_id | vagas_carro, vagas_moto, vagas_bicicleta, vagas_pcd, vagas_idoso | subtipo de Local |
+| Unidade | id | sigla, nome | — |
+| Curso | id | nome | pertence a uma Unidade (N:1) |
+| Curso × Espaço Acadêmico | (curso_id, espaco_id) | — | N:M, indica onde o curso tem aulas |
+| Setor | id | sigla, nome_serviço | fica em um Local (N:1) e pode pertencer a uma Unidade (N:1) |
 
 **Especialização:** disjunta e total (todo local é espaço acadêmico, local de apoio ou estacionamento). A estratégia de mapeamento para tabelas será justificada na conversão ER → relacional.
 
