@@ -5,10 +5,19 @@ Fontes: Anexo I (Salas e Laboratórios) e Apresentação dos Campi da DINFRA (ou
 
 ### Campus
 
-| id_campus | nome | endereco |
+| id_campus | nome | id_endereco |
 |---|---|---|
-| 1 | Juazeiro do Norte | Av. Tenente Raimundo Rocha, 1639 - Cidade Universitária, CEP 63048-080 |
+| 1 | Juazeiro do Norte | 1 |
 
+### ENDERECO
+| id | id_cep | numero |
+|---|---|---|
+| 1 | 1 | 1639 |
+
+### CEP
+| id_cep | cep | logradouro | bairro | cidade |
+|---|---|---|---|---|
+| 1 | 63048-080 | Av. Tenente Raimundo Rocha | Cidade Universitária | Juazeiro do Norte |
 ### Bloco
 
 | id_bloco | letra | id_campus |
@@ -30,11 +39,11 @@ Fontes: Anexo I (Salas e Laboratórios) e Apresentação dos Campi da DINFRA (ou
 
 | id_bloco | numero_andar |
 |---|---|
-| 7 (G) | -1 (Inferior) |
-| 9 (I) | 1 (1º) |
-| 11 (K) | -1 (Subsolo) |
-| 11 (K) | 0 (Térreo) |
-| 11 (K) | 3 (3º) |
+| 7 | -1 |
+| 9 | 1 |
+| 11 | -1 |
+| 11 | 0 |
+| 11 | 3 |
 
 ### Tipo_Local
 
@@ -52,35 +61,37 @@ Fontes: Anexo I (Salas e Laboratórios) e Apresentação dos Campi da DINFRA (ou
 
 ### Local
 
-| id_local | nome | codigo | status | nivel_acessibilidade | id_campus | id_tipo | id_bloco | numero_andar |
+| id_local | nome | status | nivel_acessibilidade | id_tipo | id_campus | id_bloco | numero_andar | codigo_qr |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Lab. de Informática K02-s | K02-s | disponível | a levantar | 1 | 3 | 11 | -1 |
-| 2 | Sala K03 | K03 | disponível | a levantar | 1 | 1 | 11 | 0 |
-| 3 | Sala K301 (pós-graduação) | K301 | disponível | a levantar | 1 | 1 | 11 | 3 |
-| 4 | Lab. de Ensino de Música | G25 | disponível | a levantar | 1 | 2 | 7 | -1 |
-| 5 | Estúdio de TV | H01 | disponível | a levantar | 1 | 2 | 8 | NULL |
-| 6 | Auditório Beata Maria de Araújo | 0 | disponível | a levantar | 1 | 4 | 8 | 0 |
-| 7 | Recepção | NULL | disponível | a levantar | 1 | 5 | NULL | NULL |
-| 8 | Passarela central | NULL | disponível | a levantar | 1 | 6 | NULL | NULL |
-| 9 | Estacionamento E2 | NULL | disponível | a levantar | 1 | 7 | NULL | NULL |
-| 10 | Refeitório (novo) | NULL | em obra | a levantar | 1 | 8 | NULL | NULL |
-| 11 | Área administrativa - Bloco I | NULL | disponível | a levantar | 1 | 9 | 9 | 1 |
-| 12 | Área administrativa - Bloco J | NULL | disponível | a levantar | 1 | 9 | 10 | NULL |
-| 13 | Área administrativa - Bloco K | NULL | disponível | a levantar | 1 | 9 | 11 | NULL |
-| 14 | Sala F01 | F01 | disponível | a levantar | 1 | 1 | 6 | NULL |
-| 15 | Sala F02 | F02 | disponível | a levantar | 1 | 1 | 6 | NULL |
-
+| 1 | Lab. de Informática K02-s | disponível | a levantar | 3 | 1 | 11 | -1 | NULL |
+| 2 | Sala K03 | disponível | a levantar | 1 | 1 | 11 | 0 | NULL |
+| 3 | Sala K301 (pós-graduação) | disponível | a levantar | 1 | 1 | 11 | 3 | NULL |
+| 4 | Lab. de Ensino de Música | disponível | a levantar | 2 | 1 | 7 | -1 | NULL |
+| 5 | Estúdio de TV | disponível | a levantar | 2 | 1 | 8 | NULL | NULL |
+| 6 | Auditório Beata Maria de Araújo | disponível | a levantar | 4 | 1 | 8 | 0 | NULL |
+| 7 | Recepção | disponível | a levantar | 5 | 1 | NULL | NULL | NULL |
+| 8 | Passarela central | disponível | a levantar | 6 | 1 | NULL | NULL | NULL |
+| 9 | Estacionamento E2 | disponível | a levantar | 7 | 1 | NULL | NULL | NULL |
+| 10 | Refeitório (novo) | em obra | a levantar | 8 | 1 | NULL | NULL | NULL |
+| 11 | Área administrativa - Bloco I | disponível | a levantar | 9 | 1 | 9 | 1 | NULL |
+| 12 | Área administrativa - Bloco J | disponível | a levantar | 9 | 1 | 10 | NULL | NULL |
+| 13 | Área administrativa - Bloco K | disponível | a levantar | 9 | 1 | 11 | NULL | NULL |
+| 14 | Sala F01 | disponível | a levantar | 1 | 1 | 6 | NULL | NULL |
+| 15 | Sala F02 | disponível | a levantar | 1 | 1 | 6 | NULL | NULL |
 
 
 ### Espaco_Academico (subtipo de Local)
 
 | id_local | descricao |
 |---|---|
-| 1 |Lab. de Informática K02-s |
+| 1 | Laboratório de Informática K02-s |
 | 2 | Sala K03 |
 | 3 | Sala K301 (pós-graduação) |
-| 4 | Lab. de Ensino de Música|
+| 4 | Laboratório de Ensino de Música |
 | 5 | Estúdio de TV |
+| 6 | Auditório Beata Maria de Araújo |
+| 14 | Sala F01 |
+| 15 | Sala F02 |
 
 ### Local_Apoio (subtipo de Local)
 
@@ -88,10 +99,10 @@ Fontes: Anexo I (Salas e Laboratórios) e Apresentação dos Campi da DINFRA (ou
 |---|---|
 | 7 | Recepção de acesso ao campus, próxima aos blocos A e B |
 | 8 | Passarela que liga os blocos F, G, I e K |
-| 10 | Refeitório em construção;|
-| 11 | Área onde funcionam setores administrativos |
-| 12 | Área onde funcionam setores administrativos |
-| 13 | Área onde funcionam setores administrativos |
+| 10 | Refeitório em construção |
+| 11 | Área onde funcionam setores administrativos do Bloco I |
+| 12 | Área onde funcionam setores administrativos do Bloco J |
+| 13 | Área onde funcionam setores administrativos do Bloco K |
 
 ### Estacionamento (subtipo de Local)
 
@@ -110,53 +121,50 @@ Fontes: Anexo I (Salas e Laboratórios) e Apresentação dos Campi da DINFRA (ou
 
 ### Curso (exemplos a confirmar com o catálogo de cursos)
 
-| id_curso | nome | id_unidade |
-|---|---|---|
-| 1 | Música | 2 (IISCA) |
-| 2 | Design | 2 (IISCA) |
-| 3 | Jornalismo | 2 (IISCA) |
-| 4 | Engenharia de Software | 1 (CCT) |
+| id_curso | nome |
+|---|---|
+| 1 | Música |
+| 2 | Design |
+| 3 | Jornalismo |
+| 4 | Engenharia de Software |
 
 ### Setor
-
-| id_setor | sigla | nome_servico | id_local | id_unidade |
-|---|---|---|---|---|
-| 1 | REITORIA | Reitoria | 13 (Área adm. K) | 4 (SEDE) |
-| 2 | PROGRAD | Pró-Reitoria de Graduação | 11 (Área adm. I) | 4 (SEDE) |
-| 3 | PROAD | Pró-Reitoria de Administração | 11 (Área adm. I) | 4 (SEDE) |
-| 4 | PROAD | Pró-Reitoria de Administração | 12 (Área adm. J) | 4 (SEDE) |
-| 5 | PROAD | Pró-Reitoria de Administração | 13 (Área adm. K) | 4 (SEDE) |
-| 6 | DINFRA | Diretoria de Infraestrutura | 11 (Área adm. I) | 4 (SEDE) |
+| id_setor | sigla | nome_servico |
+|---|---|---|
+| 1 | REITORIA | Reitoria |
+| 2 | PROGRAD | Pró-Reitoria de Graduação |
+| 3 | PROAD | Pró-Reitoria de Administração |
+| 4 | DINFRA | Diretoria de Infraestrutura |
 
 ### Curso_Espaco_Academico (N:M, exemplos ilustrativos)
 
-| id_curso | id_espaco |
+| id_curso | id_local |
 |---|---|
-| 1 (Música) | 4 (Lab. de Ensino de Música) |
-| 3 (Jornalismo) | 5 (Estúdio de TV) |
-| 4 (Eng. de Software) | 1 (Lab. K02-s) |
-| 4 (Eng. de Software) | 14 (Sala F01) |
-| 2 (Design) | 15 (Sala F02) |
+| 1 | 4 |
+| 3 | 5 |
+| 4 | 1 |
+| 4 | 14 |
+| 2 | 15 |
 ### Bloco_Unidade (N:M)
 
 | id_bloco | id_unidade |
 |---|---|
-| 6 (F) | 1 (CCT) |
-| 6 (F) | 2 (IISCA) |
-| 12 (L) | 1 (CCT) |
-| 12 (L) | 2 (IISCA) |
-| 7 (G) | 2 (IISCA) |
-| 9 (I) | 4 (SEDE) |
-| 11 (K) | 4 (SEDE) |
+| 6 | 1 |
+| 6 | 2 |
+| 12 | 1 |
+| 12 | 2 |
+| 7 | 2 |
+| 9 | 4 |
+| 11 | 4 |
 
 ### Curso_Unidade (N:M)
 
 | id_curso | id_unidade |
 |---|---|
-| 1 (Música) | 2 (IISCA) |
-| 2 (Design) | 2 (IISCA) |
-| 3 (Jornalismo) | 2 (IISCA) |
-| 4 (Eng. de Software) | 1 (CCT) |
+| 1 | 2 |
+| 2 | 2 |
+| 3 | 2 |
+| 4 | 1 |
 
 ### Local_Curso (N:M, exemplos ilustrativos)
 
@@ -170,23 +178,24 @@ Fontes: Anexo I (Salas e Laboratórios) e Apresentação dos Campi da DINFRA (ou
 
 | id_setor | id_bloco |
 |---|---|
-| 3 (PROAD) | 9 (I) |
-| 3 (PROAD) | 10 (J) |
-| 3 (PROAD) | 11 (K) |
-| 1 (REITORIA) | 11 (K) |
-| 2 (PROGRAD) | 9 (I) |
-| 4 (DINFRA) | 9 (I) |
+| 3 | 9 |
+| 3 | 10 |
+| 3 | 11 |
+| 1 | 11 |
+| 2 | 9 |
+| 4 | 9 |
 
 ### Local_Apoio_Bloco (N:M)
 
 | id_local | id_bloco |
 |---|---|
-| 8 (Passarela central) | 6 (F) |
-| 8 (Passarela central) | 7 (G) |
-| 8 (Passarela central) | 9 (I) |
-| 8 (Passarela central) | 11 (K) |
-| 7 (Recepção) | 1 (A) |
-| 7 (Recepção) | 2 (B) |
+| 8 | 6 |
+| 8 | 7 |
+| 8 | 9 |
+| 8 | 11 |
+| 7 | 1 |
+| 7 | 2 |
+
 ## Consultas em linguagem natural
 
 | # | Pergunta | Resultado esperado com a amostra |
