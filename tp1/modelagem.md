@@ -1,13 +1,13 @@
 ## Amostra mínima de dados
 
 Fontes: Anexo I (Salas e Laboratórios) e Apresentação dos Campi da DINFRA (out/2026). Valores vazios = `NULL`.
-`acessivel` fica como "a levantar" porque não há fonte oficial (RN013).
+
 
 ### Campus
 
-| id_campus | nome | endereco | cep | area_terreno_ha | area_construida_m2 |
-|---|---|---|---|---|---|
-| 1 | Juazeiro do Norte | Av. Tenente Raimundo Rocha, 1639 - Cidade Universitária | 63048-080 | 36,32 | 34018,46 |
+| id_campus | nome | endereco |
+|---|---|---|
+| 1 | Juazeiro do Norte | Av. Tenente Raimundo Rocha, 1639 - Cidade Universitária, CEP 63048-080 |
 
 ### Bloco
 
@@ -26,67 +26,76 @@ Fontes: Anexo I (Salas e Laboratórios) e Apresentação dos Campi da DINFRA (ou
 
 ### Andar (entidade fraca de Bloco)
 
-| id_bloco | nome |
+`numero_andar`: 0 = térreo, negativo = subsolo.
+
+| id_bloco | numero_andar |
 |---|---|
-| 7 | Inferior |
-| 8 | Não informado |
-| 9 | 1º |
-| 11 | Subsolo |
-| 11 | Térreo |
-| 11 | 3º |
+| 7 (G) | -1 (Inferior) |
+| 9 (I) | 1 (1º) |
+| 11 (K) | -1 (Subsolo) |
+| 11 (K) | 0 (Térreo) |
+| 11 (K) | 3 (3º) |
 
 ### Tipo_Local
 
-| id_tipo | nome |
-|---|---|
-| 1 | Sala de aula |
-| 2 | Laboratório acadêmico |
-| 3 | Laboratório de informática |
-| 4 | Auditório |
-| 5 | Recepção |
-| 6 | Passarela |
-| 7 | Estacionamento |
-| 8 | Restaurante universitário |
+| id_tipo | nome | categoria |
+|---|---|---|
+| 1 | Sala de aula | ESPACO_ACADEMICO |
+| 2 | Laboratório acadêmico | ESPACO_ACADEMICO |
+| 3 | Laboratório de informática | ESPACO_ACADEMICO |
+| 4 | Auditório | ESPACO_ACADEMICO |
+| 5 | Recepção | LOCAL_APOIO |
+| 6 | Passarela | LOCAL_APOIO |
+| 7 | Estacionamento | ESTACIONAMENTO |
+| 8 | Restaurante universitário | LOCAL_APOIO |
+| 9 | Área administrativa | LOCAL_APOIO |
 
 ### Local
 
-| id_local | nome | cod_antigo | cod_novo | status | acessivel | fonte | id_campus | id_tipo | id_bloco | nome_andar |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Lab. de Informática K02-s | NULL | K02-s | disponível | a levantar | Anexo I | 1 | 3 | 11 | Subsolo |
-| 2 | Sala K03 | NULL | K03 | disponível | a levantar | Anexo I | 1 | 1 | 11 | Térreo |
-| 3 | Sala K301 (pós-graduação) | NULL | K301 | disponível | a levantar | Anexo I | 1 | 1 | 11 | 3º |
-| 4 | Lab. de Ensino de Música | G001 | G25 | disponível | a levantar | Anexo I | 1 | 2 | 7 | Inferior |
-| 5 | Estúdio de TV | NULL | H01 | disponível | a levantar | DINFRA | 1 | 2 | 8 | Não informado |
-| 6 | Auditório Beata Maria de Araújo | NULL | NULL | disponível | a levantar | DINFRA | 1 | 4 | 8 | Não informado |
-| 7 | Recepção | NULL | NULL | disponível | a levantar | DINFRA | 1 | 5 | NULL | NULL |
-| 8 | Passarela central | NULL | NULL | disponível | a levantar | DINFRA | 1 | 6 | NULL | NULL |
-| 9 | Estacionamento E2 | NULL | NULL | disponível | a levantar | DINFRA | 1 | 7 | NULL | NULL |
-| 10 | Refeitório (novo) | NULL | NULL | em obra | a levantar | DINFRA | 1 | 8 | NULL | NULL |
+| id_local | nome | codigo | status | nivel_acessibilidade | id_campus | id_tipo | id_bloco | numero_andar |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Lab. de Informática K02-s | K02-s | disponível | a levantar | 1 | 3 | 11 | -1 |
+| 2 | Sala K03 | K03 | disponível | a levantar | 1 | 1 | 11 | 0 |
+| 3 | Sala K301 (pós-graduação) | K301 | disponível | a levantar | 1 | 1 | 11 | 3 |
+| 4 | Lab. de Ensino de Música | G25 | disponível | a levantar | 1 | 2 | 7 | -1 |
+| 5 | Estúdio de TV | H01 | disponível | a levantar | 1 | 2 | 8 | NULL |
+| 6 | Auditório Beata Maria de Araújo | 0 | disponível | a levantar | 1 | 4 | 8 | 0 |
+| 7 | Recepção | NULL | disponível | a levantar | 1 | 5 | NULL | NULL |
+| 8 | Passarela central | NULL | disponível | a levantar | 1 | 6 | NULL | NULL |
+| 9 | Estacionamento E2 | NULL | disponível | a levantar | 1 | 7 | NULL | NULL |
+| 10 | Refeitório (novo) | NULL | em obra | a levantar | 1 | 8 | NULL | NULL |
+| 11 | Área administrativa - Bloco I | NULL | disponível | a levantar | 1 | 9 | 9 | 1 |
+| 12 | Área administrativa - Bloco J | NULL | disponível | a levantar | 1 | 9 | 10 | NULL |
+| 13 | Área administrativa - Bloco K | NULL | disponível | a levantar | 1 | 9 | 11 | NULL |
+| 14 | Sala F01 | F01 | disponível | a levantar | 1 | 1 | 6 | NULL |
+| 15 | Sala F02 | F02 | disponível | a levantar | 1 | 1 | 6 | NULL |
 
-Observação: o Anexo I chama H01 de "Lab. de Telejornalismo". Pela regra RN019, vale o nome da DINFRA ("Estúdio de TV").
+
 
 ### Espaco_Academico (subtipo de Local)
 
-| id_local | area | capacidade |
-|---|---|---|
-| 1 | 73,8 | 30 |
-| 2 | 73,8 | 50 |
-| 3 | NULL | 40 |
-| 4 | NULL | NULL |
-| 5 | NULL | NULL |
-| 6 | NULL | 302 |
+| id_local | descricao |
+|---|---|
+| 1 |Lab. de Informática K02-s |
+| 2 | Sala K03 |
+| 3 | Sala K301 (pós-graduação) |
+| 4 | Lab. de Ensino de Música|
+| 5 | Estúdio de TV |
 
 ### Local_Apoio (subtipo de Local)
 
-| id_local | descricao | capacidade |
-|---|---|---|
-| 7 | Recepção de acesso ao campus | NULL |
-| 8 | Passarela que liga os blocos | NULL |
-| 10 | Refeitório em construção | 486 |
+| id_local | descricao |
+|---|---|
+| 7 | Recepção de acesso ao campus, próxima aos blocos A e B |
+| 8 | Passarela que liga os blocos F, G, I e K |
+| 10 | Refeitório em construção;|
+| 11 | Área onde funcionam setores administrativos |
+| 12 | Área onde funcionam setores administrativos |
+| 13 | Área onde funcionam setores administrativos |
 
 ### Estacionamento (subtipo de Local)
 
-| id_local | vagas_carros | vagas_motos | vagas_bicicletas | vagas_pcd | vagas_idosos |
+| id_local | vagas_carro | vagas_moto | vagas_bicicleta | vagas_pcd | vagas_idoso |
 |---|---|---|---|---|---|
 | 9 | 67 | 52 | NULL | 5 | 8 |
 
@@ -101,23 +110,33 @@ Observação: o Anexo I chama H01 de "Lab. de Telejornalismo". Pela regra RN019,
 
 ### Curso (exemplos a confirmar com o catálogo de cursos)
 
-| id_curso | nome |
-|---|---|
-| 1 | Música |
-| 2 | Design |
-| 3 | Jornalismo |
-| 4 | Engenharia de Software |
+| id_curso | nome | id_unidade |
+|---|---|---|
+| 1 | Música | 2 (IISCA) |
+| 2 | Design | 2 (IISCA) |
+| 3 | Jornalismo | 2 (IISCA) |
+| 4 | Engenharia de Software | 1 (CCT) |
 
 ### Setor
 
-| id_setor | sigla | nome |
-|---|---|---|
-| 1 | REITORIA | Reitoria |
-| 2 | PROGRAD | Pró-Reitoria de Graduação |
-| 3 | PROAD | Pró-Reitoria de Administração |
-| 4 | DINFRA | Diretoria de Infraestrutura |
-| 5 | PROEX | Pró-Reitoria de Extensão |
+| id_setor | sigla | nome_servico | id_local | id_unidade |
+|---|---|---|---|---|
+| 1 | REITORIA | Reitoria | 13 (Área adm. K) | 4 (SEDE) |
+| 2 | PROGRAD | Pró-Reitoria de Graduação | 11 (Área adm. I) | 4 (SEDE) |
+| 3 | PROAD | Pró-Reitoria de Administração | 11 (Área adm. I) | 4 (SEDE) |
+| 4 | PROAD | Pró-Reitoria de Administração | 12 (Área adm. J) | 4 (SEDE) |
+| 5 | PROAD | Pró-Reitoria de Administração | 13 (Área adm. K) | 4 (SEDE) |
+| 6 | DINFRA | Diretoria de Infraestrutura | 11 (Área adm. I) | 4 (SEDE) |
 
+### Curso_Espaco_Academico (N:M, exemplos ilustrativos)
+
+| id_curso | id_espaco |
+|---|---|
+| 1 (Música) | 4 (Lab. de Ensino de Música) |
+| 3 (Jornalismo) | 5 (Estúdio de TV) |
+| 4 (Eng. de Software) | 1 (Lab. K02-s) |
+| 4 (Eng. de Software) | 14 (Sala F01) |
+| 2 (Design) | 15 (Sala F02) |
 ### Bloco_Unidade (N:M)
 
 | id_bloco | id_unidade |
@@ -168,14 +187,12 @@ Observação: o Anexo I chama H01 de "Lab. de Telejornalismo". Pela regra RN019,
 | 8 (Passarela central) | 11 (K) |
 | 7 (Recepção) | 1 (A) |
 | 7 (Recepção) | 2 (B) |
-
 ## Consultas em linguagem natural
 
 | # | Pergunta | Resultado esperado com a amostra |
 |---|---|---|
-| 1 | Em que bloco e andar fica o laboratório K02-s? | Bloco K, Subsolo |
+| 1 | Em que bloco e andar fica o laboratório K02-s? | Bloco K, Subsolo (`numero_andar` = -1) |
 | 2 | Em que blocos funciona a PROAD? | I, J e K |
 | 3 | Quais locais estão em obra? | Refeitório (novo) |
 | 4 | Onde há vagas de estacionamento para pessoas com deficiência? | Estacionamento E2 (5 vagas) |
 | 5 | Quais unidades ocupam o bloco F? | CCT e IISCA |
-
