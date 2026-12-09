@@ -11,9 +11,9 @@
     LOCAL ||--o| ESTACIONAMENTO : especializa
 
     UNIDADE ||..o{ CURSO : oferece
-    CURSO ||--o{ CURSO_ESPACO_ACADEMICO : tem_aulas_em
+    CURSO ||--o{ CURSO_ESPACO_ACADEMICO : relaciona
     ESPACO_ACADEMICO ||--o{ CURSO_ESPACO_ACADEMICO : recebe
-    LOCAL ||..o{ SETOR : sedia
+    LOCAL ||..o{ SETOR : pertence
     UNIDADE |o..o{ SETOR : agrupa
 
     CAMPUS {
