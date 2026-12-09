@@ -1,6 +1,6 @@
-```mermaid
 erDiagram
   CAMPUS ||..o{ BLOCO : possui
+  CAMPUS ||..o{ LOCAL : abriga
   BLOCO ||--o{ ANDAR : tem
   ANDAR |o..o{ LOCAL : contem
   TIPO_LOCAL ||..o{ LOCAL : classifica
@@ -8,11 +8,13 @@ erDiagram
   LOCAL ||--o| ESPACO_ACADEMICO : especializa
   LOCAL ||--o| LOCAL_APOIO : especializa
   LOCAL ||--o| ESTACIONAMENTO : especializa
+
   UNIDADE ||..o{ CURSO : oferece
   CURSO ||--o{ CURSO_ESPACO_ACADEMICO : tem_aulas_em
   ESPACO_ACADEMICO ||--o{ CURSO_ESPACO_ACADEMICO : recebe
   LOCAL ||..o{ SETOR : sedia
   UNIDADE |o..o{ SETOR : agrupa
+
   CAMPUS {
     int id_campus PK
     string nome
@@ -24,8 +26,13 @@ erDiagram
     int id_campus FK
   }
   ANDAR {
-    int id_bloco PK,FK
-    int numero_andar PK
+    int id_bloco PK, FK
+    int numero_andar PK "0 = térreo, negativo = subsolo"
+  }
+  TIPO_LOCAL {
+    int id_tipo PK
+    string nome
+    string categoria "ESPACO_ACADEMICO, LOCAL_APOIO ou ESTACIONAMENTO"
   }
   LOCAL {
     int id_local PK
@@ -33,17 +40,13 @@ erDiagram
     string codigo
     string status
     string nivel_acessibilidade
-    string fonte
+    int id_campus FK
     int id_tipo FK
     int id_bloco FK "nullable"
-    string nome_andar FK "nullable"
-  }
-  TIPO_LOCAL {
-    int id_tipo PK
-    string nome
+    int numero_andar FK "nullable"
   }
   ESPACO_ACADEMICO {
-    int id_local PK,FK
+    int id_local PK, FK
     string descricao
   }
   LOCAL_APOIO {
@@ -70,7 +73,7 @@ erDiagram
   }
   CURSO_ESPACO_ACADEMICO {
     int id_curso PK, FK
-    int id_local PK, FK
+    int id_espaco PK, FK "referencia ESPACO_ACADEMICO.id_local"
   }
   SETOR {
     int id_setor PK
@@ -79,4 +82,3 @@ erDiagram
     int id_local FK
     int id_unidade FK "nullable"
   }
-```
