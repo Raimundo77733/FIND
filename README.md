@@ -31,8 +31,8 @@ Este trabalho propõe a modelagem teórica de um banco de dados que permita cons
 
 2. *"Qual bloco existe esse serviço ou local?"*
 
-3. *"Qual bloco existe esse serviço ou local?"*
+3. *"Quais blocos existem no campus Juazeiro do Norte?"*
 
-4. *"Qual bloco existe esse serviço ou local?"*
+4. *"Quais são os serviços de apoio disponíveis*
 
-5. *"Qual bloco existe esse serviço ou local?"*
+5. *"Qual o nível de acessibilidade do bloco A"*
