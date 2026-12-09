@@ -1,0 +1,33 @@
+**Legenda:**
+- PK: Chave primária.
+- FK: Chave estrangeira.
+- PK/FK: Campo que exerce as duas funções.
+- NN: Campo obrigatório.
+- NULL: Campo que pode ficar vazio.
+1. CAMPUS
+| Atributo | Tipo de dado | Restrição |
+| ------------------ | ------------- | --------- |
+| id_campus | INT | PK |
+| nome | VARCHAR(100) | NN |
+| endereco | VARCHAR(200) | |
+| cep | VARCHAR(10) | |
+| area_terreno_ha | DECIMAL(12,2) | |
+| area_construida_m2 | DECIMAL(12,2) | |
+2. BLOCO
+| Atributo | Tipo de dado | Restrição |
+| --------- | ------------ | --------- |
+| id_bloco | INT | PK |
+| letra | CHAR(1) | NN |
+| id_campus | INT | FK, NN |
+3. ANDAR
+Como ANDAR é uma entidade fraca, sua identificação depende do bloco ao qual pertence.
+Portanto, possui uma chave primária composta.
+| Atributo | Tipo de dado | Restrição |
+| -------- | ------------ | --------- |
+| id_bloco | INT | FK |
+| nome | VARCHAR(30) | PK |
+4. TIPO_LOCAL
+| Atributo | Tipo de dado | Restrição |
+| -------- | ------------ | --------- |
+| id_tipo | INT | PK |
+| nome | VARCHAR(100) | NN |
