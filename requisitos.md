@@ -30,7 +30,7 @@ Os perfis abaixo são atores externos, não entidades do banco.
 | Mapa do campus (DINFRA) | Blocos A a N, passarelas, portaria, recepção e unidades por bloco |
 | Apresentação dos Campi (DINFRA, outubro de 2026) | Endereço e áreas, unidades e setores por bloco, auditórios, estacionamentos e obras |
 
-**Precedência (RN019):** em caso de divergência, a Apresentação da DINFRA vale para blocos, unidades, setores e estruturas. O Anexo I vale para código, área e capacidade da sala.
+Observações: Em caso de divergência, a Apresentação da DINFRA vale para blocos, unidades, setores e estruturas. O Anexo I vale para código, considerando apenas os códigos novos que se tornam código no diagrama.
 
 ## Requisitos funcionais (consultas)
 
@@ -42,11 +42,10 @@ Os perfis abaixo são atores externos, não entidades do banco.
 | RF004 | Locais de um andar de um bloco | Subsolo do bloco K |
 | RF005 | Locais marcados como acessíveis | Locais acessíveis do bloco K |
 | RF006 | Locais interditados ou em obra | Bloco O, novo refeitório, Biblioteca Central |
-| RF007 | Blocos conectados pela passarela e locais ao lado de um bloco | Estacionamentos ao lado de um bloco |
-| RF008 | Unidades e cursos associados a um bloco | Unidades do bloco F |
-| RF009 | Capacidade e área, quando informadas | Capacidade do Auditório Beata Maria de Araújo |
-| RF010 | Bloco de um setor administrativo e setores de um bloco | "Em que bloco fica a Reitoria?" |
-| RF011 | Estacionamentos e suas vagas (carros, motos, bicicletas, pessoas com deficiência, idosos) | "Onde há vagas para pessoas com deficiência?" |
+| RF007 | Níveis de acessibilidade | Cada local tem um nível e pode ser calculado a média do bloco |
+| RF008 | Unidades e cursos associados a um bloco | Unidades do bloco A |
+| RF009 | Bloco de um setor administrativo e setores de um bloco | "Em que bloco fica a Reitoria?" |
+| RF010 | Estacionamentos e suas vagas (carros, motos, bicicletas, pessoas com deficiência, idosos) | "Onde há vagas para pessoas com deficiência?" |
 
 ## Regras de negócio
 
@@ -63,15 +62,12 @@ Os perfis abaixo são atores externos, não entidades do banco.
 | RN009 | Todo local possui um tipo: sala de aula, laboratório acadêmico, laboratório de informática, auditório, portaria, guarita, recepção, passarela, estacionamento, biblioteca, restaurante universitário, cantina, quadra poliesportiva, residência acadêmica, mirante ou bicicletário. |
 | RN010 | Área (m²) e capacidade só se aplicam a salas, laboratórios, auditórios e refeitório, e podem ficar vazias. |
 | RN011 | Todo local tem exatamente um status atual: disponível, interditado ou em obra. Não há histórico. |
-| RN012 | Os códigos antigo e novo da sala são opcionais e não identificam o local. A identificação usa chave artificial (as obras podem mudar os códigos). |
 | RN013 | Todo local tem o atributo "acessível" (sim, não ou a levantar). O padrão é "a levantar", sem inventar dado. |
 | RN014 | Um bloco pode abrigar zero ou mais unidades (CCT, IISCA, CCSA e Sede Administrativa), e uma unidade pode ocupar vários blocos. Os blocos F e L abrigam CCT e IISCA. O Bloco O fica sem unidade até a DINFRA informá-la. |
 | RN015 | Um curso pode estar ligado a uma ou mais unidades, e uma unidade possui vários cursos. |
 | RN016 | Um local pode atender zero ou mais cursos, e um curso pode usar vários locais. |
 | RN017 | Um setor administrativo funciona em um ou mais blocos, e um bloco abriga vários setores (a PROAD, por exemplo, consta nos blocos I, J e K). |
 | RN018 | Cada estacionamento (E1 a E7) registra as vagas de carros, motos e bicicletas e as vagas reservadas a pessoas com deficiência e a idosos, quando informadas. |
-| RN019 | Quando as fontes divergem, vale a precedência descrita em "Fontes de dados". |
-| RN020 | Quando uma edificação é substituída por uma nova (refeitório e biblioteca, hoje no Bloco I), o edifício novo é cadastrado como um local novo, com status próprio. |
 
 ## Requisitos não funcionais
 
@@ -79,11 +75,9 @@ Os perfis abaixo são atores externos, não entidades do banco.
 |---|---|
 | RNF001 | O esquema relacional deve estar na 3FN, com demonstração de 1FN → 2FN → 3FN em ao menos uma tabela. |
 | RNF002 | Toda tabela tem chave primária, e todo relacionamento usa chave estrangeira. |
-| RNF003 | MER e DER devem ser coerentes entre si (matriz de rastreabilidade). |
+| RNF003 | MER e DER devem ser coerentes entre si. |
 | RNF004 | O projeto é documentado em repositório público no GitHub. |
-| RNF005 | O banco não armazena dados pessoais, portanto a LGPD não se aplica nesta versão. |
-| RNF006 | Atributos que as fontes não fornecem (área, capacidade) são opcionais no esquema. |
-| RNF007 | Cada local registra a fonte do dado (Anexo I ou Apresentação da DINFRA). |
+| RNF005 | O projeto possui pelo menos 8 entidades. |
 
 ## Modelo conceitual proposto
 
