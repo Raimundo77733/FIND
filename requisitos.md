@@ -81,21 +81,24 @@ Observações: Em caso de divergência, a Apresentação da DINFRA vale para blo
 
 ## Modelo conceitual proposto
 
+# Modelo conceitual
+
+
 | Entidade | Chave primária | Atributos | Relacionamentos |
 |---|---|---|---|
-| Campus | id | nome, endereço | — |
+| Campus | id | nome, endereço | possui Blocos (1:N); abriga Locais (1:N) |
 | Bloco | id | letra | pertence a um Campus (N:1) |
-| Andar | (bloco_id, numero_andar) | numero_andar | identificada pelo Bloco (fraca) |
-| Tipo de Local | id | nome | classifica os Locais (1:N) |
-| Local | id | nome, código, status, nivel_acessibilidade | tem um Tipo de Local; pode estar em um Andar |
+| Andar | (bloco_id, numero_andar) | numero_andar | identificada pelo Bloco (fraca); 0 = térreo, negativo = subsolo |
+| Tipo de Local | id | nome, categoria | classifica os Locais (1:N) |
+| Local | id | nome, código, status, nivel_acessibilidade | pertence a um Campus (N:1, obrigatório); tem um Tipo de Local (N:1); pode estar em um Andar (N:1, opcional) |
 | Espaço Acadêmico | local_id | descrição | subtipo de Local |
 | Local de Apoio | local_id | descrição | subtipo de Local |
 | Estacionamento | local_id | vagas_carro, vagas_moto, vagas_bicicleta, vagas_pcd, vagas_idoso | subtipo de Local |
-| Unidade | id | sigla, nome | — |
+| Unidade | id | sigla, nome | oferece Cursos (1:N); agrupa Setores (1:N) |
 | Curso | id | nome | pertence a uma Unidade (N:1) |
 | Curso × Espaço Acadêmico | (curso_id, espaco_id) | — | N:M, indica onde o curso tem aulas |
-| Setor | id | sigla, nome_serviço | fica em um Local (N:1) e pode pertencer a uma Unidade (N:1) |
+| Setor | id | sigla, nome_serviço | fica em um Local (N:1, obrigatório); pode pertencer a uma Unidade (N:1, opcional) |
 
-**Especialização:** disjunta e total (todo local é espaço acadêmico, local de apoio ou estacionamento). A estratégia de mapeamento para tabelas será justificada na conversão ER → relacional.
 
-**Relacionamentos N:M:** Bloco ↔ Unidade, Curso ↔ Unidade, Local ↔ Curso, Local de Apoio ↔ Bloco, Setor ↔ Bloco.
+
+
